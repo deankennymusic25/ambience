@@ -2,7 +2,7 @@
   "name": "Ambience - Ambient & Wellness",
   "short_name": "Ambience",
   "description": "Ambient sounds, guided meditations, and wellness tracking",
-  "start_url": "/noisli.html",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#1a1a2e",
   "theme_color": "#1a1a2e",
