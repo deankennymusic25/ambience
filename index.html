@@ -418,6 +418,258 @@
             display: none;
         }
 
+        /* Upload Sound Card */
+        .sound-card.upload-card {
+            border: 2px dashed var(--accent-light);
+            background: linear-gradient(135deg, rgba(157, 142, 199, 0.05) 0%, rgba(196, 184, 219, 0.05) 100%);
+        }
+
+        .sound-card.upload-card:hover {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(157, 142, 199, 0.1) 0%, rgba(196, 184, 219, 0.1) 100%);
+        }
+
+        .upload-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-light);
+            transition: all 0.25s ease;
+        }
+
+        .sound-card.upload-card:hover .upload-icon {
+            color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .upload-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .delete-sound-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(232, 200, 125, 0.2);
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            color: var(--warning);
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .sound-card.custom-sound:hover .delete-sound-btn {
+            display: flex;
+        }
+
+        .delete-sound-btn:hover {
+            background: var(--warning);
+            color: white;
+        }
+
+        /* Upload Modal */
+        .upload-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .upload-modal.active {
+            display: flex;
+        }
+
+        .upload-modal-content {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 10px 40px var(--shadow);
+        }
+
+        .upload-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .upload-modal-header h2 {
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .upload-modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s;
+        }
+
+        .upload-modal-close:hover {
+            color: var(--text-primary);
+        }
+
+        .upload-form-group {
+            margin-bottom: 20px;
+        }
+
+        .upload-form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .upload-form-group input[type="text"],
+        .upload-form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            transition: all 0.2s;
+        }
+
+        .upload-form-group input[type="text"]:focus,
+        .upload-form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(157, 142, 199, 0.1);
+        }
+
+        .upload-form-group input[type="file"] {
+            display: none;
+        }
+
+        .file-upload-btn {
+            width: 100%;
+            padding: 16px;
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .file-upload-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .file-upload-btn.has-file {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(157, 142, 199, 0.05);
+        }
+
+        .tag-selection {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag-checkbox {
+            display: none;
+        }
+
+        .tag-label {
+            padding: 8px 14px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tag-label:hover {
+            border-color: var(--accent-light);
+            color: var(--text-primary);
+        }
+
+        .tag-checkbox:checked + .tag-label {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .upload-submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 24px;
+        }
+
+        .upload-submit-btn:hover {
+            background: var(--accent-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(157, 142, 199, 0.3);
+        }
+
+        .upload-submit-btn:disabled {
+            background: var(--border);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .upload-error {
+            color: var(--warning);
+            font-size: 0.8rem;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .upload-error.show {
+            display: block;
+        }
+
         /* Filter Section */
         .filter-section {
             margin-bottom: 24px;
@@ -1190,7 +1442,7 @@
             }
         }
     </style>
-</head>
+<script src="calendar.js"></script><script defer src="sync.js"></script></head>
 <body>
     <div class="container">
         <header>
@@ -1204,10 +1456,12 @@
         </header>
 
         <nav class="nav-tabs">
-            <a href="noisli.html" class="nav-tab active">Sounds</a>
+            <a href="./index.html" class="nav-tab active">Sounds</a>
             <a href="scorecard.html" class="nav-tab">Scorecard</a>
             <a href="analytics.html" class="nav-tab">Analytics</a>
         </nav>
+        <div style="text-align:center"><button hidden id="mixControl" class="filter-btn"></button><span id="playerMessage" role="status"></span></div>
+        <div id="syncState" role="status" style="text-align:center;font-size:12px;margin:0 0 14px;opacity:.85"></div>
 
         <div class="master-controls">
             <label>MASTER VOLUME</label>
@@ -1310,8 +1564,66 @@
         </div>
     </div>
 
+    <!-- Upload Sound Modal -->
+    <div class="upload-modal" id="uploadModal">
+        <div class="upload-modal-content">
+            <div class="upload-modal-header">
+                <h2>Upload Custom Sound</h2>
+                <button class="upload-modal-close" onclick="closeUploadModal()">&times;</button>
+            </div>
+            <form id="uploadForm" onsubmit="handleSoundUpload(event)">
+                <div class="upload-form-group">
+                    <label for="soundName">Sound Name *</label>
+                    <input type="text" id="soundName" placeholder="e.g., Coffee Shop" required maxlength="20">
+                </div>
+
+                <div class="upload-form-group">
+                    <label for="soundType">Category *</label>
+                    <select id="soundType" required>
+                        <option value="">Select category...</option>
+                        <option value="Nature">Nature</option>
+                        <option value="Urban">Urban</option>
+                        <option value="Instrumental">Instrumental</option>
+                        <option value="White Noise">White Noise</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="upload-form-group">
+                    <label>Situations (select all that apply)</label>
+                    <div class="tag-selection">
+                        <input type="checkbox" id="tag-sleep" class="tag-checkbox" value="Sleep">
+                        <label for="tag-sleep" class="tag-label">Sleep</label>
+
+                        <input type="checkbox" id="tag-study" class="tag-checkbox" value="Study">
+                        <label for="tag-study" class="tag-label">Study</label>
+
+                        <input type="checkbox" id="tag-meditation" class="tag-checkbox" value="Meditation">
+                        <label for="tag-meditation" class="tag-label">Meditation</label>
+
+                        <input type="checkbox" id="tag-relaxation" class="tag-checkbox" value="Relaxation">
+                        <label for="tag-relaxation" class="tag-label">Relaxation</label>
+
+                        <input type="checkbox" id="tag-focus" class="tag-checkbox" value="Focus">
+                        <label for="tag-focus" class="tag-label">Focus</label>
+                    </div>
+                </div>
+
+                <div class="upload-form-group">
+                    <label for="soundFile">Audio File * (MP3, WAV, OGG - max 10MB)</label>
+                    <input type="file" id="soundFile" accept="audio/mp3,audio/wav,audio/ogg,audio/mpeg" required>
+                    <div class="file-upload-btn" onclick="document.getElementById('soundFile').click()">
+                        <span id="fileUploadText">Choose audio file...</span>
+                    </div>
+                    <div class="upload-error" id="uploadError"></div>
+                </div>
+
+                <button type="submit" class="upload-submit-btn" id="uploadSubmitBtn">Upload Sound</button>
+            </form>
+        </div>
+    </div>
+
     <script>
-        // Sound configuration - using verified working audio sources
         const SOUND_BASE = 'https://raw.githubusercontent.com/petrovicstefanrs/chillnsound/master/app/sounds/';
         const MOODIST_BASE = 'https://raw.githubusercontent.com/remvze/moodist/main/public/sounds/';
 
@@ -1369,11 +1681,11 @@
             { id: 'lofi-beat', name: 'Lo-Fi Beat', icon: ICONS.music, generated: 'lofi', type: 'Music', situations: ['Study', 'Focus', 'Relaxation'] },
             { id: 'ambient-pad', name: 'Ambient Pad', icon: ICONS.keys, generated: 'ambient-pad', type: 'Music', situations: ['Sleep', 'Meditation', 'Relaxation'] },
             { id: 'drone-strings', name: 'Drone Strings', icon: ICONS.strings, generated: 'drone-strings', type: 'Music', situations: ['Meditation', 'Relaxation', 'Sleep'] },
-            // Generated Noise
-            { id: 'whitenoise', name: 'White Noise', icon: ICONS.noise, generated: 'white', type: 'Noise', situations: ['Sleep', 'Focus', 'Study'] },
-            { id: 'pinknoise', name: 'Pink Noise', icon: ICONS.noise, generated: 'pink', type: 'Noise', situations: ['Sleep', 'Focus', 'Study'] },
-            { id: 'brownnoise', name: 'Brown Noise', icon: ICONS.noise, generated: 'brown', type: 'Noise', situations: ['Sleep', 'Focus', 'Relaxation'] },
-            // Binaural Beats
+            // Noise (using audio files for iOS Safari screen lock compatibility)
+            // Using custom 60-minute white noise for seamless looping (compressed to 24MB M4A)
+            { id: 'whitenoise', name: 'White Noise', icon: ICONS.noise, url: 'white-noise-60min.m4a', type: 'Noise', situations: ['Sleep', 'Focus', 'Study'] },
+            { id: 'pinknoise', name: 'Pink Noise', icon: ICONS.noise, url: MOODIST_BASE + 'noise/pink-noise.wav', type: 'Noise', situations: ['Sleep', 'Focus', 'Study'] },
+            { id: 'brownnoise', name: 'Brown Noise', icon: ICONS.noise, url: MOODIST_BASE + 'noise/brown-noise.wav', type: 'Noise', situations: ['Sleep', 'Focus', 'Relaxation'] },
             { id: 'binaural-alpha', name: 'Alpha Waves', icon: ICONS.brain, generated: 'binaural-alpha', type: 'Binaural', situations: ['Relaxation', 'Focus', 'Study'] },
             { id: 'binaural-theta', name: 'Theta Waves', icon: ICONS.spiral, generated: 'binaural-theta', type: 'Binaural', situations: ['Meditation', 'Sleep', 'Relaxation'] }
         ];
@@ -1381,341 +1693,48 @@
         // Current filter state
         let currentFilter = 'All';
 
-        // Audio context for generated sounds
-        let audioContext = null;
         const audioElements = {};
-        const gainNodes = {};
-        const generatedSources = {};
 
-        // Initialize audio context on first user interaction
-        function initAudioContext() {
-            if (!audioContext) {
-                audioContext = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioContext.state === 'suspended') {
-                audioContext.resume();
+        // Custom sounds storage
+        let customSounds = [];
+        function loadCustomSounds() {
+            try {
+                const stored = localStorage.getItem('customSounds');
+                if (stored) {
+                    customSounds = JSON.parse(stored);
+                }
+            } catch (e) {
+                console.error('Error loading custom sounds:', e);
+                customSounds = [];
             }
         }
 
-        // Generate noise buffer
-        function generateNoiseBuffer(type) {
-            const bufferSize = audioContext.sampleRate * 2;
-            const buffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
-            const data = buffer.getChannelData(0);
-
-            if (type === 'white') {
-                for (let i = 0; i < bufferSize; i++) {
-                    data[i] = Math.random() * 2 - 1;
-                }
-            } else if (type === 'pink') {
-                let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
-                for (let i = 0; i < bufferSize; i++) {
-                    const white = Math.random() * 2 - 1;
-                    b0 = 0.99886 * b0 + white * 0.0555179;
-                    b1 = 0.99332 * b1 + white * 0.0750759;
-                    b2 = 0.96900 * b2 + white * 0.1538520;
-                    b3 = 0.86650 * b3 + white * 0.3104856;
-                    b4 = 0.55000 * b4 + white * 0.5329522;
-                    b5 = -0.7616 * b5 - white * 0.0168980;
-                    data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
-                    b6 = white * 0.115926;
-                }
-            } else if (type === 'brown') {
-                let lastOut = 0;
-                for (let i = 0; i < bufferSize; i++) {
-                    const white = Math.random() * 2 - 1;
-                    data[i] = (lastOut + (0.02 * white)) / 1.02;
-                    lastOut = data[i];
-                    data[i] *= 3.5;
-                }
+        // Save custom sounds to localStorage
+        function saveCustomSounds() {
+            try {
+                localStorage.setItem('customSounds', JSON.stringify(customSounds));
+            } catch (e) {
+                console.error('Error saving custom sounds:', e);
             }
-
-            return buffer;
         }
 
-        // Generate binaural beat (requires stereo - two slightly different frequencies)
-        function createBinauralBeat(type, volume) {
-            const baseFreq = 200; // Base carrier frequency
-            let beatFreq;
-
-            if (type === 'binaural-alpha') {
-                beatFreq = 10; // 10Hz for alpha waves (relaxation, calm focus)
-            } else if (type === 'binaural-theta') {
-                beatFreq = 4; // 4Hz for theta waves (deep meditation, creativity)
-            } else {
-                beatFreq = 10;
-            }
-
-            // Create oscillators for left and right ear
-            const leftOsc = audioContext.createOscillator();
-            const rightOsc = audioContext.createOscillator();
-
-            leftOsc.type = 'sine';
-            rightOsc.type = 'sine';
-
-            leftOsc.frequency.value = baseFreq;
-            rightOsc.frequency.value = baseFreq + beatFreq;
-
-            // Create gain nodes for volume control
-            const leftGain = audioContext.createGain();
-            const rightGain = audioContext.createGain();
-            leftGain.gain.value = volume;
-            rightGain.gain.value = volume;
-
-            // Create stereo panner to separate left and right
-            const merger = audioContext.createChannelMerger(2);
-
-            // Connect left oscillator to left channel
-            leftOsc.connect(leftGain);
-            leftGain.connect(merger, 0, 0);
-
-            // Connect right oscillator to right channel
-            rightOsc.connect(rightGain);
-            rightGain.connect(merger, 0, 1);
-
-            // Connect to output
-            merger.connect(audioContext.destination);
-
-            // Start oscillators
-            leftOsc.start();
-            rightOsc.start();
-
-            return {
-                leftOsc,
-                rightOsc,
-                leftGain,
-                rightGain,
-                stop: function() {
-                    leftOsc.stop();
-                    rightOsc.stop();
-                },
-                setVolume: function(vol) {
-                    leftGain.gain.value = vol;
-                    rightGain.gain.value = vol;
-                }
-            };
+        // Get all sounds (built-in + custom)
+        function getAllSounds() {
+            return [...sounds, ...customSounds];
         }
 
-        // Generate ambient pad (warm, evolving synth pad)
-        function createAmbientPad(volume) {
-            const masterGain = audioContext.createGain();
-            masterGain.gain.value = volume * 0.5;
-
-            const oscillators = [];
-            const gains = [];
-
-            // Create multiple detuned oscillators for rich pad sound
-            const baseFreq = 110; // A2
-            const frequencies = [baseFreq, baseFreq * 1.5, baseFreq * 2, baseFreq * 3];
-            const detunes = [-5, 3, -7, 5];
-
-            frequencies.forEach((freq, i) => {
-                const osc = audioContext.createOscillator();
-                osc.type = 'sine';
-                osc.frequency.value = freq;
-                osc.detune.value = detunes[i];
-
-                const gain = audioContext.createGain();
-                gain.gain.value = 0.3 / frequencies.length;
-
-                // Add subtle LFO for movement
-                const lfo = audioContext.createOscillator();
-                lfo.type = 'sine';
-                lfo.frequency.value = 0.1 + (i * 0.05);
-                const lfoGain = audioContext.createGain();
-                lfoGain.gain.value = 3;
-                lfo.connect(lfoGain);
-                lfoGain.connect(osc.detune);
-                lfo.start();
-
-                osc.connect(gain);
-                gain.connect(masterGain);
-                osc.start();
-
-                oscillators.push(osc, lfo);
-                gains.push(gain);
-            });
-
-            // Low-pass filter for warmth
-            const filter = audioContext.createBiquadFilter();
-            filter.type = 'lowpass';
-            filter.frequency.value = 800;
-            filter.Q.value = 0.5;
-
-            masterGain.connect(filter);
-            filter.connect(audioContext.destination);
-
-            return {
-                stop: function() {
-                    oscillators.forEach(o => o.stop());
-                },
-                setVolume: function(vol) {
-                    masterGain.gain.value = vol * 0.5;
-                }
-            };
-        }
-
-        // Generate lo-fi beat (simple drum pattern with vinyl warmth)
-        function createLofiBeat(volume) {
-            const masterGain = audioContext.createGain();
-            masterGain.gain.value = volume * 0.4;
-            masterGain.connect(audioContext.destination);
-
-            const bpm = 75;
-            const beatInterval = 60 / bpm;
-            let isPlaying = true;
-            let nextBeatTime = audioContext.currentTime;
-
-            function playKick(time) {
-                const osc = audioContext.createOscillator();
-                const gain = audioContext.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(150, time);
-                osc.frequency.exponentialRampToValueAtTime(40, time + 0.1);
-                gain.gain.setValueAtTime(0.8, time);
-                gain.gain.exponentialRampToValueAtTime(0.01, time + 0.3);
-                osc.connect(gain);
-                gain.connect(masterGain);
-                osc.start(time);
-                osc.stop(time + 0.3);
-            }
-
-            function playSnare(time) {
-                // Noise burst for snare
-                const bufferSize = audioContext.sampleRate * 0.15;
-                const buffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
-                const data = buffer.getChannelData(0);
-                for (let i = 0; i < bufferSize; i++) {
-                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.2));
-                }
-                const noise = audioContext.createBufferSource();
-                noise.buffer = buffer;
-                const gain = audioContext.createGain();
-                gain.gain.setValueAtTime(0.3, time);
-                const filter = audioContext.createBiquadFilter();
-                filter.type = 'highpass';
-                filter.frequency.value = 1000;
-                noise.connect(filter);
-                filter.connect(gain);
-                gain.connect(masterGain);
-                noise.start(time);
-            }
-
-            function playHihat(time) {
-                const bufferSize = audioContext.sampleRate * 0.05;
-                const buffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
-                const data = buffer.getChannelData(0);
-                for (let i = 0; i < bufferSize; i++) {
-                    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.1));
-                }
-                const noise = audioContext.createBufferSource();
-                noise.buffer = buffer;
-                const gain = audioContext.createGain();
-                gain.gain.setValueAtTime(0.15, time);
-                const filter = audioContext.createBiquadFilter();
-                filter.type = 'highpass';
-                filter.frequency.value = 5000;
-                noise.connect(filter);
-                filter.connect(gain);
-                gain.connect(masterGain);
-                noise.start(time);
-            }
-
-            function scheduler() {
-                while (nextBeatTime < audioContext.currentTime + 0.1) {
-                    if (!isPlaying) return;
-                    const beatInBar = Math.floor((nextBeatTime / beatInterval) % 8);
-                    // Lo-fi pattern: kick on 1, 5; snare on 3, 7; hihats on all
-                    if (beatInBar === 0 || beatInBar === 4) playKick(nextBeatTime);
-                    if (beatInBar === 2 || beatInBar === 6) playSnare(nextBeatTime);
-                    playHihat(nextBeatTime);
-                    nextBeatTime += beatInterval / 2;
-                }
-                if (isPlaying) setTimeout(scheduler, 50);
-            }
-
-            scheduler();
-
-            return {
-                stop: function() {
-                    isPlaying = false;
-                },
-                setVolume: function(vol) {
-                    masterGain.gain.value = vol * 0.4;
-                }
-            };
-        }
-
-        // Generate drone strings (dark, cinematic string drone)
-        function createDroneStrings(volume) {
-            const masterGain = audioContext.createGain();
-            masterGain.gain.value = volume * 0.4;
-
-            const oscillators = [];
-
-            // Deep cello-like frequencies (C2, G2, C3)
-            const frequencies = [65.41, 98, 130.81];
-
-            frequencies.forEach((freq, i) => {
-                // Main oscillator (sawtooth for string-like harmonics)
-                const osc = audioContext.createOscillator();
-                osc.type = 'sawtooth';
-                osc.frequency.value = freq;
-
-                // Slight detune for thickness
-                const osc2 = audioContext.createOscillator();
-                osc2.type = 'sawtooth';
-                osc2.frequency.value = freq * 1.002;
-
-                // Slow vibrato LFO
-                const lfo = audioContext.createOscillator();
-                lfo.type = 'sine';
-                lfo.frequency.value = 4 + (i * 0.5);
-                const lfoGain = audioContext.createGain();
-                lfoGain.gain.value = 2;
-                lfo.connect(lfoGain);
-                lfoGain.connect(osc.frequency);
-
-                const gain = audioContext.createGain();
-                gain.gain.value = 0.15 / frequencies.length;
-
-                osc.connect(gain);
-                osc2.connect(gain);
-                gain.connect(masterGain);
-
-                osc.start();
-                osc2.start();
-                lfo.start();
-
-                oscillators.push(osc, osc2, lfo);
-            });
-
-            // Low-pass filter for warmth (removes harsh highs)
-            const filter = audioContext.createBiquadFilter();
-            filter.type = 'lowpass';
-            filter.frequency.value = 600;
-            filter.Q.value = 0.7;
-
-            masterGain.connect(filter);
-            filter.connect(audioContext.destination);
-
-            return {
-                stop: function() {
-                    oscillators.forEach(o => o.stop());
-                },
-                setVolume: function(vol) {
-                    masterGain.gain.value = vol * 0.4;
-                }
-            };
-        }
-
-        // Create sound card HTML
         function createSoundCard(sound) {
             const card = document.createElement('div');
             card.className = 'sound-card';
             card.dataset.sound = sound.id;
             card.dataset.type = sound.type;
             card.dataset.situations = sound.situations.join(',');
+
+            // Mark custom sounds
+            if (sound.custom) {
+                card.classList.add('custom-sound');
+            }
+
             // Generated noises are louder, so default to lower volume
             const defaultVolume = sound.generated ? 25 : 50;
 
@@ -1735,14 +1754,219 @@
                 </div>
             ` : '';
 
+            // Delete button for custom sounds
+            const deleteBtn = sound.custom ? `
+                <button class="delete-sound-btn" onclick="deleteCustomSound('${sound.id}', event)" title="Delete sound">×</button>
+            ` : '';
+
             card.innerHTML = `
+                ${deleteBtn}
                 ${binauralTooltip}
                 <span class="sound-icon">${sound.icon}</span>
-                <div class="sound-name">${sound.name}</div>
+                <div class="sound-name">${escapeText(sound.name)}</div>
                 <input type="range" class="volume-slider" min="0" max="100" value="${defaultVolume}"
                        onclick="event.stopPropagation()">
             `;
             return card;
+        }
+
+        // Create upload card
+        function createUploadCard() {
+            const card = document.createElement('div');
+            card.className = 'sound-card upload-card';
+            card.innerHTML = `
+                <span class="upload-icon">
+                    <svg viewBox="0 0 24 24">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                </span>
+                <div class="sound-name">Upload Sound</div>
+            `;
+            card.addEventListener('click', openUploadModal);
+            return card;
+        }
+
+        // Open upload modal
+        function openUploadModal() {
+            document.getElementById('uploadModal').classList.add('active');
+            document.getElementById('uploadForm').reset();
+            document.getElementById('fileUploadText').textContent = 'Choose audio file...';
+            document.querySelector('.file-upload-btn').classList.remove('has-file');
+            document.getElementById('uploadError').classList.remove('show');
+        }
+
+        // Close upload modal
+        function closeUploadModal() {
+            document.getElementById('uploadModal').classList.remove('active');
+        }
+
+        // Handle file selection display
+        document.addEventListener('DOMContentLoaded', () => {
+            const fileInput = document.getElementById('soundFile');
+            if (fileInput) {
+                fileInput.addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    const textEl = document.getElementById('fileUploadText');
+                    const btnEl = document.querySelector('.file-upload-btn');
+                    const errorEl = document.getElementById('uploadError');
+
+                    if (file) {
+                        // Validate file size (10MB max)
+                        if (file.size > 10 * 1024 * 1024) {
+                            errorEl.textContent = 'File size must be less than 10MB';
+                            errorEl.classList.add('show');
+                            e.target.value = '';
+                            textEl.textContent = 'Choose audio file...';
+                            btnEl.classList.remove('has-file');
+                            return;
+                        }
+
+                        errorEl.classList.remove('show');
+                        textEl.textContent = file.name;
+                        btnEl.classList.add('has-file');
+                    } else {
+                        textEl.textContent = 'Choose audio file...';
+                        btnEl.classList.remove('has-file');
+                    }
+                });
+            }
+        });
+
+        // Handle sound upload
+        function handleSoundUpload(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('soundName').value.trim();
+            const type = document.getElementById('soundType').value;
+            const file = document.getElementById('soundFile').files[0];
+
+            // Get selected situations
+            const situations = Array.from(document.querySelectorAll('.tag-checkbox:checked'))
+                .map(cb => cb.value);
+
+            if (!name || !type || !file || situations.length === 0) {
+                const errorEl = document.getElementById('uploadError');
+                errorEl.textContent = 'Please fill in all required fields and select at least one situation';
+                errorEl.classList.add('show');
+                return;
+            }
+
+            // Create unique ID
+            const id = 'custom-' + Date.now();
+
+            // Read file as data URL
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const audioData = e.target.result;
+
+                // Create custom sound object with music note icon
+                const customSound = {
+                    id: id,
+                    name: name,
+                    icon: ICONS.music,
+                    url: audioData,
+                    type: type,
+                    situations: situations,
+                    custom: true
+                };
+
+                // Add to custom sounds
+                customSounds.push(customSound);
+                saveCustomSounds();
+
+                // Re-render sounds
+                renderAllSounds();
+
+                // Close modal
+                closeUploadModal();
+            };
+
+            reader.onerror = function() {
+                const errorEl = document.getElementById('uploadError');
+                errorEl.textContent = 'Error reading file. Please try again.';
+                errorEl.classList.add('show');
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+        // Delete custom sound
+        function deleteCustomSound(soundId, event) {
+            event.stopPropagation();
+
+            if (confirm('Are you sure you want to delete this custom sound?')) {
+                // Stop sound if playing
+                const card = document.querySelector(`[data-sound="${soundId}"]`);
+                if (card && card.classList.contains('active')) {
+                    toggleSound(soundId, card);
+                }
+
+                // Remove from custom sounds
+                customSounds = customSounds.filter(s => s.id !== soundId);
+                saveCustomSounds();
+
+                // Remove audio element
+                if (audioElements[soundId]) {
+                    delete audioElements[soundId];
+                }
+
+                // Re-render sounds
+                renderAllSounds();
+            }
+        }
+
+        // Render all sounds (built-in + custom + upload card)
+        function renderAllSounds() {
+            const previous = new Map(Array.from(document.querySelectorAll('[data-sound]'), c =>
+                [c.dataset.sound, {active:c.classList.contains('active'), volume:c.querySelector('input').value}]));
+            const grid = document.getElementById('soundGrid');
+            grid.innerHTML = '';
+
+            const allSounds = getAllSounds();
+
+            // Render all sound cards
+            allSounds.forEach(sound => {
+                const card = createSoundCard(sound);
+                grid.appendChild(card);
+
+                if (!audioElements[sound.id]) {
+                    const audio = new Audio();
+                    audio.preload = 'none';
+                    audio.addEventListener('pause', () => {
+                        const current = document.querySelector('[data-sound="'+sound.id+'"]');
+                        if (audio.paused && current?.classList.contains('active')) pauseMix();
+                    });
+                    audio.loop = true;
+                    audio.setAttribute('playsinline', '');
+                    if (!sound.generated) audio.src = sound.url;
+                    audioElements[sound.id] = {audio, sound};
+                }
+                const prior = previous.get(sound.id);
+                if (prior) {
+                    card.classList.toggle('active', prior.active);
+                    card.querySelector('input').value = prior.volume;
+                }
+                // Card click handler
+                card.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('volume-slider') ||
+                        e.target.classList.contains('delete-sound-btn')) return;
+                    toggleSound(sound.id, card);
+                });
+
+                // Volume slider handler
+                const slider = card.querySelector('.volume-slider');
+                slider.addEventListener('input', (e) => {
+                    updateVolume(sound.id, e.target.value);
+                });
+            });
+
+            // Add upload card at the end
+            const uploadCard = createUploadCard();
+            grid.appendChild(uploadCard);
+
+            // Apply current filter
+            applyFilter(currentFilter);
         }
 
         // Initialize filter buttons
@@ -1775,8 +1999,14 @@
 
         function applyFilters() {
             document.querySelectorAll('.sound-card').forEach(card => {
+                // Always show upload card
+                if (card.classList.contains('upload-card')) {
+                    card.classList.remove('hidden');
+                    return;
+                }
+
                 const cardType = card.dataset.type;
-                const cardSituations = card.dataset.situations.split(',');
+                const cardSituations = card.dataset.situations ? card.dataset.situations.split(',') : [];
 
                 let matches = false;
                 if (currentFilter === 'All') {
@@ -1789,6 +2019,12 @@
 
                 card.classList.toggle('hidden', !matches);
             });
+        }
+
+        // Helper function to apply filter (used by renderAllSounds)
+        function applyFilter(filter) {
+            currentFilter = filter;
+            applyFilters();
         }
 
         // ==================== PRESETS SYSTEM ====================
@@ -1888,6 +2124,7 @@
 
         // Save user presets to localStorage
         function saveUserPresetsToStorage(presets) {
+            syncPresets(getUserPresets(), presets);
             localStorage.setItem(USER_PRESETS_KEY, JSON.stringify(presets));
         }
 
@@ -1900,7 +2137,7 @@
         // Render preset card
         function createPresetCard(preset, isUserPreset = false) {
             const soundNames = preset.sounds.map(s => {
-                const sound = sounds.find(snd => snd.id === s.id);
+                const sound = getAllSounds().find(snd => snd.id === s.id);
                 return sound ? sound.name : s.id;
             }).join(', ');
 
@@ -1908,11 +2145,11 @@
             card.className = 'preset-card' + (activePresetId === preset.id ? ' active' : '');
             card.innerHTML = `
                 <div class="preset-card-header">
-                    <span class="preset-icon">${preset.icon}</span>
-                    <span class="preset-name">${preset.name}</span>
+                    <span class="preset-icon">${escapeText(preset.icon)}</span>
+                    <span class="preset-name">${escapeText(preset.name)}</span>
                     ${isUserPreset ? `<button class="preset-delete" onclick="event.stopPropagation(); deleteUserPreset('${preset.id}')" title="Delete">&times;</button>` : ''}
                 </div>
-                <div class="preset-sounds">${soundNames}</div>
+                <div class="preset-sounds">${escapeText(soundNames)}</div>
             `;
             card.onclick = () => loadPreset(preset);
             return card;
@@ -1947,8 +2184,7 @@
             stopAllSounds();
 
             // Reset filters to show all
-            setTypeFilter('All');
-            setSituationFilter('All');
+            setFilter('All');
 
             // Activate preset sounds with their volumes
             preset.sounds.forEach(presetSound => {
@@ -2064,8 +2300,8 @@
         function randomizeSounds() {
             stopAllSounds();
 
-            // Get visible sounds based on current filter
-            const visibleCards = Array.from(document.querySelectorAll('.sound-card:not(.hidden)'));
+            // Get visible sounds based on current filter (exclude upload card)
+            const visibleCards = Array.from(document.querySelectorAll('.sound-card:not(.hidden):not(.upload-card)'));
 
             if (visibleCards.length === 0) {
                 alert('No sounds match current filter');
@@ -2108,145 +2344,37 @@
 
         // Initialize sounds
         function initSounds() {
-            const grid = document.getElementById('soundGrid');
-
-            sounds.forEach(sound => {
-                const card = createSoundCard(sound);
-                grid.appendChild(card);
-
-                if (sound.generated) {
-                    // Generated noise - will be created when activated
-                    audioElements[sound.id] = { type: 'generated', noiseType: sound.generated };
-                } else {
-                    // Audio file
-                    const audio = new Audio();
-                    audio.src = sound.url;
-                    audio.loop = true;
-                    audio.preload = 'auto';
-                    audio.volume = 0.5 * 0.7; // 50% individual * 70% master
-                    audioElements[sound.id] = { type: 'file', audio };
-                }
-
-                // Card click handler
-                card.addEventListener('click', (e) => {
-                    if (e.target.classList.contains('volume-slider')) return;
-                    toggleSound(sound.id, card);
-                });
-
-                // Volume slider handler
-                const slider = card.querySelector('.volume-slider');
-                slider.addEventListener('input', (e) => {
-                    updateVolume(sound.id, e.target.value);
-                });
-            });
+            loadCustomSounds();
+            renderAllSounds();
         }
 
         // Toggle sound on/off
-        function toggleSound(soundId, card) {
-            initAudioContext();
 
-            const soundData = audioElements[soundId];
-            const isActive = card.classList.contains('active');
-
-            if (isActive) {
-                // Turn off
-                card.classList.remove('active');
-                if (soundData.type === 'file') {
-                    soundData.audio.pause();
-                } else if (soundData.type === 'generated' && generatedSources[soundId]) {
-                    // Check if it's a binaural beat or regular noise
-                    if (generatedSources[soundId].stop) {
-                        generatedSources[soundId].stop();
-                    } else {
-                        generatedSources[soundId].source.stop();
-                    }
-                    delete generatedSources[soundId];
-                }
-            } else {
-                // Turn on
-                card.classList.add('active');
-                const slider = card.querySelector('.volume-slider');
-                const volume = slider.value / 100;
-                const masterVolume = document.getElementById('masterVolume').value / 100;
-
-                if (soundData.type === 'file') {
-                    soundData.audio.volume = volume * masterVolume;
-                    soundData.audio.play().catch(e => console.log('Audio play failed:', e));
-                } else if (soundData.type === 'generated') {
-                    // Check the type of generated sound
-                    if (soundData.noiseType.startsWith('binaural')) {
-                        const binaural = createBinauralBeat(soundData.noiseType, volume * masterVolume);
-                        generatedSources[soundId] = binaural;
-                    } else if (soundData.noiseType === 'ambient-pad') {
-                        const pad = createAmbientPad(volume * masterVolume);
-                        generatedSources[soundId] = pad;
-                    } else if (soundData.noiseType === 'lofi') {
-                        const lofi = createLofiBeat(volume * masterVolume);
-                        generatedSources[soundId] = lofi;
-                    } else if (soundData.noiseType === 'drone-strings') {
-                        const drone = createDroneStrings(volume * masterVolume);
-                        generatedSources[soundId] = drone;
-                    } else {
-                        // Create generated noise (white, pink, brown)
-                        const buffer = generateNoiseBuffer(soundData.noiseType);
-                        const source = audioContext.createBufferSource();
-                        source.buffer = buffer;
-                        source.loop = true;
-
-                        const gainNode = audioContext.createGain();
-                        gainNode.gain.value = volume * masterVolume;
-
-                        source.connect(gainNode);
-                        gainNode.connect(audioContext.destination);
-                        source.start();
-
-                        generatedSources[soundId] = { source, gainNode };
-                    }
-                }
-            }
+        function toggleSound(id, card) {
+            if (!restoring) clearPausedMix();
+            document.getElementById('playerMessage').textContent = '';
+            const {audio, sound} = audioElements[id];
+            if (card.classList.toggle('active')) {
+                if (sound.generated && !audio.src) audio.src = renderLoop(sound.generated);
+                updateVolume(id, card.querySelector('input').value);
+                audio.play().catch(error => {
+                    if (error.name === 'AbortError') return;
+                    card.classList.remove('active');
+                    playbackError(sound.name);
+                    updateSession();
+                });
+            } else audio.pause();
+            updateSession();
         }
 
-        // Update individual sound volume
-        function updateVolume(soundId, value) {
-            const volume = value / 100;
-            const masterVolume = document.getElementById('masterVolume').value / 100;
-            const soundData = audioElements[soundId];
-
-            if (soundData.type === 'file') {
-                soundData.audio.volume = volume * masterVolume;
-            } else if (generatedSources[soundId]) {
-                // Check if it's a binaural beat or regular noise
-                if (generatedSources[soundId].setVolume) {
-                    generatedSources[soundId].setVolume(volume * masterVolume);
-                } else {
-                    generatedSources[soundId].gainNode.gain.value = volume * masterVolume;
-                }
-            }
+        function updateVolume(id, value) {
+            audioElements[id].audio.volume = value * document.getElementById('masterVolume').value / 10000;
         }
-
-        // Update master volume
         function updateMasterVolume(value) {
-            const masterVolume = value / 100;
-
-            sounds.forEach(sound => {
-                const card = document.querySelector(`[data-sound="${sound.id}"]`);
-                const slider = card.querySelector('.volume-slider');
-                const volume = slider.value / 100;
-                const soundData = audioElements[sound.id];
-
-                if (soundData.type === 'file') {
-                    soundData.audio.volume = volume * masterVolume;
-                } else if (generatedSources[sound.id]) {
-                    // Check if it's a binaural beat or regular noise
-                    if (generatedSources[sound.id].setVolume) {
-                        generatedSources[sound.id].setVolume(volume * masterVolume);
-                    } else {
-                        generatedSources[sound.id].gainNode.gain.value = volume * masterVolume;
-                    }
-                }
+            document.querySelectorAll('[data-sound]').forEach(card => {
+                audioElements[card.dataset.sound].audio.volume = value * card.querySelector('input').value / 10000;
             });
         }
-
         // ==================== MEDITATION SECTION ====================
 
         // Meditation SVG icons
@@ -2338,6 +2466,8 @@
 
                 // Create audio element
                 const audio = new Audio();
+                audio.addEventListener('play', updateSession);
+                audio.addEventListener('pause', updateSession);
                 audio.src = meditation.url;
                 audio.preload = 'metadata';
                 audio.volume = 0.7;
@@ -2390,6 +2520,7 @@
 
         // Toggle meditation playback
         function toggleMeditation(meditationId) {
+            if (!restoring) clearPausedMix();
             const medData = meditationAudio[meditationId];
             const card = document.querySelector(`[data-meditation="${meditationId}"]`);
             const playBtn = card.querySelector('.play-icon');
@@ -2397,7 +2528,9 @@
             if (activeMeditation === meditationId) {
                 // Pause/resume current meditation
                 if (medData.audio.paused) {
-                    medData.audio.play();
+                    medData.audio.play().catch(error => {
+                    if (error.name !== 'AbortError') { pauseMeditation(meditationId); playbackError('Meditation'); }
+                });
                     playBtn.textContent = '⏸';
                     startMeditationTimer(meditationId);
                 } else {
@@ -2419,7 +2552,9 @@
                     medData.currentLoop = 1;
                 }
 
-                medData.audio.play().catch(e => console.log('Meditation play failed:', e));
+                medData.audio.play().catch(error => {
+                    if (error.name !== 'AbortError') { pauseMeditation(meditationId); playbackError('Meditation'); }
+                });
 
                 card.classList.add('active');
                 playBtn.textContent = '⏸';
@@ -2482,12 +2617,16 @@
             if (medData.loops === 0) {
                 // Infinite loop
                 medData.audio.currentTime = 0;
-                medData.audio.play();
+                medData.audio.play().catch(error => {
+                    if (error.name !== 'AbortError') { pauseMeditation(meditationId); playbackError('Meditation'); }
+                });
             } else if (medData.currentLoop < medData.loops) {
                 // More loops remaining
                 medData.currentLoop++;
                 medData.audio.currentTime = 0;
-                medData.audio.play();
+                medData.audio.play().catch(error => {
+                    if (error.name !== 'AbortError') { pauseMeditation(meditationId); playbackError('Meditation'); }
+                });
             } else {
                 // Done with all loops
                 stopMeditation(meditationId);
@@ -2543,7 +2682,6 @@
 
         let sleepTimerInterval = null;
         let sleepTimerRemaining = 0;
-        let fadeOutInterval = null;
         const FADE_DURATION = 60; // seconds to fade out
 
         // Toggle sleep timer dropdown
@@ -2569,16 +2707,13 @@
 
         // Start sleep timer
         function startSleepTimer(minutes) {
+            if (sleepDeadline) cancelSleepTimer();
             // Hide dropdown
             document.getElementById('sleepTimerDropdown').classList.remove('show');
 
             // Cancel any existing timer
             if (sleepTimerInterval) {
                 clearInterval(sleepTimerInterval);
-            }
-            if (fadeOutInterval) {
-                clearInterval(fadeOutInterval);
-                fadeOutInterval = null;
             }
 
             sleepTimerRemaining = minutes * 60;
@@ -2588,21 +2723,32 @@
             document.getElementById('sleepTimerDisplay').classList.add('active');
             updateSleepTimerDisplay();
 
-            // Start countdown
-            sleepTimerInterval = setInterval(() => {
-                sleepTimerRemaining--;
+            sleepDeadline = Date.now() + minutes * 60000;
+            sleepTimerInterval = setInterval(tickSleep, 500);
+        }
 
-                if (sleepTimerRemaining <= 0) {
-                    // Timer finished - stop everything
-                    stopAllAudio();
-                    cancelSleepTimer();
-                } else if (sleepTimerRemaining <= FADE_DURATION && !fadeOutInterval) {
-                    // Start fading out
-                    startFadeOut();
-                }
-
-                updateSleepTimerDisplay();
-            }, 1000);
+        let sleepDeadline = 0, preFade = null;
+        function tickSleep() {
+            if (!sleepDeadline) return;
+            sleepTimerRemaining = Math.max(0, Math.ceil((sleepDeadline - Date.now()) / 1000));
+            if (!sleepTimerRemaining) {
+                stopAllAudio();
+                clearPausedMix();
+                updateSession();
+                cancelSleepTimer();
+                return;
+            }
+            if (sleepTimerRemaining <= FADE_DURATION) {
+                const master = document.getElementById('masterVolume');
+                preFade ??= Number(master.value);
+                const ratio = sleepTimerRemaining / FADE_DURATION;
+                master.value = preFade * ratio;
+                updateMasterVolume(master.value);
+                document.querySelectorAll('.meditation-card').forEach(c => {
+                    meditationAudio[c.dataset.meditation].audio.volume = c.querySelector('.meditation-volume').value * ratio / 100;
+                });
+            }
+            updateSleepTimerDisplay();
         }
 
         // Update sleep timer display
@@ -2619,10 +2765,6 @@
                 clearInterval(sleepTimerInterval);
                 sleepTimerInterval = null;
             }
-            if (fadeOutInterval) {
-                clearInterval(fadeOutInterval);
-                fadeOutInterval = null;
-            }
 
             sleepTimerRemaining = 0;
 
@@ -2630,9 +2772,12 @@
             document.getElementById('sleepTimerBtn').classList.remove('active');
             document.getElementById('sleepTimerDisplay').classList.remove('active');
 
-            // Reset master volume to original value
-            document.getElementById('masterVolume').value = 70;
-            updateMasterVolume(70);
+            sleepDeadline = 0;
+            if (preFade !== null) {
+                document.getElementById('masterVolume').value = preFade;
+                updateMasterVolume(preFade);
+                preFade = null;
+            }
 
             // Reset meditation volumes
             Object.keys(meditationAudio).forEach(id => {
@@ -2642,44 +2787,10 @@
             });
         }
 
-        // Start fade out
-        function startFadeOut() {
-            const masterSlider = document.getElementById('masterVolume');
-            const startMasterVolume = parseInt(masterSlider.value);
-            const fadeSteps = FADE_DURATION * 10; // Update every 100ms
-            let currentStep = 0;
-
-            // Store original meditation volumes
-            const originalMedVolumes = {};
-            Object.keys(meditationAudio).forEach(id => {
-                originalMedVolumes[id] = meditationAudio[id].audio.volume;
-            });
-
-            fadeOutInterval = setInterval(() => {
-                currentStep++;
-                const progress = currentStep / fadeSteps;
-                const newVolume = startMasterVolume * (1 - progress);
-
-                // Fade master volume
-                masterSlider.value = Math.max(0, newVolume);
-                updateMasterVolume(newVolume);
-
-                // Fade meditation volumes
-                Object.keys(meditationAudio).forEach(id => {
-                    meditationAudio[id].audio.volume = originalMedVolumes[id] * (1 - progress);
-                });
-
-                if (currentStep >= fadeSteps) {
-                    clearInterval(fadeOutInterval);
-                    fadeOutInterval = null;
-                }
-            }, 100);
-        }
-
         // Stop all audio
         function stopAllAudio() {
             // Stop ambient sounds
-            sounds.forEach(sound => {
+            getAllSounds().forEach(sound => {
                 const card = document.querySelector(`[data-sound="${sound.id}"]`);
                 if (card.classList.contains('active')) {
                     toggleSound(sound.id, card);
@@ -2712,5 +2823,6 @@
             }
         });
     </script>
+<script src="playback.js"></script>
 </body>
 </html>

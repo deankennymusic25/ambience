@@ -667,7 +667,7 @@
             .calendar-day { font-size: 0.75rem; }
         }
     </style>
-</head>
+<script src="calendar.js"></script><script defer src="sync.js"></script></head>
 <body>
     <div class="container">
         <header>
@@ -676,10 +676,11 @@
         </header>
 
         <nav class="nav-tabs">
-            <a href="noisli.html" class="nav-tab">Sounds</a>
+            <a href="./index.html" class="nav-tab">Sounds</a>
             <a href="scorecard.html" class="nav-tab active">Scorecard</a>
             <a href="analytics.html" class="nav-tab">Analytics</a>
         </nav>
+        <div id="syncState" role="status" style="text-align:center;font-size:12px;margin:0 0 14px;opacity:.85"></div>
 
         <!-- Today's Status -->
         <div class="status-banner bg-green" id="statusBanner">
@@ -875,10 +876,11 @@
 
         function saveData(data) {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            requestSync();
         }
 
         function getToday() {
-            return new Date().toISOString().split('T')[0];
+            return dayKey();
         }
 
         // ==================== STATUS CALCULATION ====================
@@ -976,41 +978,12 @@
         }
 
         function calculateStreaks(data) {
-            const entries = Object.values(data.entries).sort((a, b) =>
-                new Date(b.date) - new Date(a.date)
-            );
-
-            let greenStreak = 0;
-            let checkinStreak = 0;
-            let checkDate = new Date();
-            checkDate.setHours(0, 0, 0, 0);
-
-            // Calculate check-in streak
-            for (let i = 0; i < 365; i++) {
-                const dateStr = checkDate.toISOString().split('T')[0];
-                const entry = data.entries[dateStr];
-
-                if (entry) {
-                    checkinStreak++;
-                    if (entry.status === 'green') {
-                        if (i === 0 || greenStreak > 0) greenStreak++;
-                    } else {
-                        if (greenStreak > 0) break;
-                    }
-                } else if (i > 0) {
-                    break;
-                }
-
-                checkDate.setDate(checkDate.getDate() - 1);
-            }
-
+            const {greenStreak, checkinStreak} = streaks(data.entries);
             document.getElementById('greenStreak').textContent = greenStreak;
             document.getElementById('checkinStreak').textContent = checkinStreak;
 
             // Weekly average
-            const weekAgo = new Date();
-            weekAgo.setDate(weekAgo.getDate() - 7);
-            const weekEntries = entries.filter(e => new Date(e.date) >= weekAgo);
+            const weekEntries = recent(data.entries, 7);
             if (weekEntries.length > 0) {
                 const avg = weekEntries.reduce((sum, e) => sum + e.average, 0) / weekEntries.length;
                 document.getElementById('weeklyAvg').textContent = avg.toFixed(1);
@@ -1018,12 +991,7 @@
         }
 
         function updateWeeklySummary(data) {
-            const weekAgo = new Date();
-            weekAgo.setDate(weekAgo.getDate() - 7);
-
-            const weekEntries = Object.values(data.entries).filter(e =>
-                new Date(e.date) >= weekAgo
-            );
+            const weekEntries = recent(data.entries, 7);
 
             let green = 0, amber = 0, red = 0;
             weekEntries.forEach(e => {
@@ -1107,7 +1075,7 @@
             if (!entry) return;
 
             // Format date for display
-            const date = new Date(dateStr);
+            const date = new Date(dateStr+'T12:00:00');
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
             document.getElementById('modalDate').textContent = date.toLocaleDateString('en-US', options);
 
@@ -1161,7 +1129,7 @@
             const now = new Date();
             const weekStart = new Date(now);
             weekStart.setDate(now.getDate() - now.getDay());
-            return weekStart.toISOString().split('T')[0];
+            return dayKey(weekStart);
         }
 
         function saveWeeklyReview() {
